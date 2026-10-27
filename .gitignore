@@ -50,6 +50,7 @@ coverage.xml
 .hypothesis/
 .pytest_cache/
 cover/
+tests/*
 
 # Translations
 *.mo
@@ -151,6 +152,7 @@ activemq-data/
 .env
 .envrc
 .venv
+.cellfex
 env/
 venv/
 ENV/
