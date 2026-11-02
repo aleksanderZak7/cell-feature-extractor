@@ -6,7 +6,7 @@ from cellfex.features.radiomic_features import RadiomicFeatures
 DEFAULT_BITS: list[int] = [8]
 DEFAULT_DISTANCES: list[int] = [1]
 ALL_NORMS: list[str] = ["N", "D", "M", "S"]
-ALL_FEATURES: list[str] = ["FOF", "GLCM", "GLZSM", "GLRLM", "NGTDM", "GLDM", "GRAD"]
+ALL_FEATURES: list[str] = ["FOF", "GLCM", "GLZSM", "GLRLM", "NGTDM", "GLDM"]
 ALL_GLCM_WEIGHTS: list[str | None] = ["manhattan", "euclidean", "infinity", "no_weighting", None]
 
 

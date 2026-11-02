@@ -71,8 +71,8 @@ Feature selection:
   --no-shape            Skip shape feature computation. (default: False)
   --no-texture          Skip texture (radiomic) feature computation. (default: False)
   --features FEATURE [FEATURE ...]
-                        Texture feature groups to compute. Choices: FOF GLCM GLZSM GLRLM NGTDM GLDM GRAD. 
-                        (default: ['FOF', 'GLCM', 'GLZSM', 'GLRLM', 'NGTDM', 'GLDM', 'GRAD'])
+                        Texture feature groups to compute. Choices: FOF GLCM GLZSM GLRLM NGTDM GLDM.
+                        (default: ['FOF', 'GLCM', 'GLZSM', 'GLRLM', 'NGTDM', 'GLDM'])
 
 Quantisation & normalisation:
   --norms NORM [NORM ...]

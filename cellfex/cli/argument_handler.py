@@ -54,8 +54,8 @@ class ArgumentHandler:
         feat = self._parser.add_argument_group("Feature selection")
         feat.add_argument("--no-shape", action="store_true", help="Skip shape feature computation.")
         feat.add_argument("--no-texture", action="store_true", help="Skip texture (radiomic) feature computation.")
-        feat.add_argument("--features", nargs='+', choices=["FOF", "GLCM", "GLZSM", "GLRLM", "NGTDM", "GLDM", "GRAD"], default=["FOF", "GLCM", "GLZSM", "GLRLM", "NGTDM", "GLDM", "GRAD"],
-            metavar="FEATURE", help="Texture feature groups to compute. Choices: FOF GLCM GLZSM GLRLM NGTDM GLDM GRAD.")
+        feat.add_argument("--features", nargs='+', choices=["FOF", "GLCM", "GLZSM", "GLRLM", "NGTDM", "GLDM"], default=["FOF", "GLCM", "GLZSM", "GLRLM", "NGTDM", "GLDM"],
+            metavar="FEATURE", help="Texture feature groups to compute. Choices: FOF GLCM GLZSM GLRLM NGTDM GLDM.")
 
         # -- Quantisation & normalisation --
         quant = self._parser.add_argument_group("Quantisation & normalisation")

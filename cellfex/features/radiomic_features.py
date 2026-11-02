@@ -1,5 +1,4 @@
 import os
-import scipy
 import SimpleITK
 import radiomics
 import numpy as np
@@ -15,8 +14,8 @@ class RadiomicFeatures:
     
     NORMALIZATIONS: dict[str, bool] = {'D': False, 'N': False, 'M': False, 'S': False}
     BITS:           dict[int, bool] = {1: False, 2: False, 3: False, 4: False, 5: False, 6: False, 7: False, 8: False}
-    FEATURES_PARAMS: dict[str, int] = {'FOF': 19, 'GLCM': 23, 'GLZSM': 14, 'GLRLM': 16, 'NGTDM': 5, 'GLDM': 14, 'GRAD': 5}
-    FEATURES:       dict[str, bool] = {'FOF': False, 'GLCM': False, 'GLZSM': False, 'GLRLM': False, 'NGTDM': False, 'GLDM': False, 'GRAD': False}
+    FEATURES_PARAMS: dict[str, int] = {'FOF': 19, 'GLCM': 23, 'GLZSM': 14, 'GLRLM': 16, 'NGTDM': 5, 'GLDM': 14}
+    FEATURES:       dict[str, bool] = {'FOF': False, 'GLCM': False, 'GLZSM': False, 'GLRLM': False, 'NGTDM': False, 'GLDM': False}
 
 
     def _init_dictionaries(self, features: list[str], normalizations: list[str], bits: list[int], distances: list[int], glcm_weights: list[str | None] | None = None) -> None:
@@ -123,12 +122,6 @@ class RadiomicFeatures:
                     self._roi: np.ndarray =  inq.normalize(roi.copy(), mask)
                     prefix: str = norm_key + str(byte_key)
 
-                    self._mask = mask
-
-                    if self.FEATURES['GRAD']:
-                        grad = self._gradient_map_features(prefix)
-                        results.update(grad)
-
                     if not mask is None:
                         self._mask = SimpleITK.GetImageFromArray(mask)
                     else:
@@ -228,48 +221,6 @@ class RadiomicFeatures:
             for _, val in features.items():
                 self._file.write(f"{val:0.10f},")
             self._file.write('\n')
-
-
-    def _gradient_map_features(self, prefix: str = '') -> dict[str, float]:
-        """Compute gradient-based features from the region of interest (ROI) using a simple finite difference method to estimate the gradient magnitude and then calculate statistical features from the gradient values.
-
-        Args:
-            prefix (str, optional): The prefix for the feature names. Defaults to ''.
-
-        Returns:
-            dict[str, float]: A dictionary containing the computed gradient-based features.
-        """
-        prefix = prefix + 'GRAD'
-        grad: dict[str, float] = {}
-        empty: np.ndarray = np.zeros(self._roi.shape[:2], dtype=np.uint8)
-        
-        h, w = self._roi.shape[:2]
-        inc_y: np.ndarray = empty.copy()
-        inc_y[1:h, :] = self._roi[:h-1, :]
-        inc_x: np.ndarray = empty.copy()
-        inc_x[:,1:w] = self._roi[:,:w-1]
-        dec_x: np.ndarray = empty.copy()
-        dec_x[:,:w-1] = self._roi[:,1:w]
-        dec_y: np.ndarray = empty
-        dec_y[:h-1, :] = self._roi[1:h, :]
-
-        g: np.ndarray = np.sqrt((inc_x - dec_x)**2 + (inc_y - dec_y)**2)
-        g = g[1:h-1, 1:w-1]
-
-        if self._mask is not None:
-            self._mask = self._mask[1:h-1, 1:w-1]
-            values: np.ndarray = g[np.where(self._mask == 1)]
-        else:
-            values: np.ndarray = g.flatten()
-
-        area: float  = 1 / len(values)
-        mean_value: float = float(np.mean(values))
-        grad[prefix + 'Mean'] = float(mean_value * area)
-        grad[prefix + 'Variance'] = float((np.mean(np.abs(values - mean_value)**2)) * area)
-        grad[prefix + 'Skewness'] = float(scipy.stats.skew(values) * area)
-        grad[prefix + 'Kurtosis'] = float(scipy.stats.kurtosis(values) * area)
-        grad[prefix + 'NonZeros'] = len(np.where(values>0))
-        return grad
 
 
     def _first_order_features(self, prefix: str = '') -> dict[str, float]:
