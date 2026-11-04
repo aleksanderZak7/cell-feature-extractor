@@ -63,9 +63,9 @@ class ArgumentHandler:
             metavar="NORM", help="Intensity normalisation types applied before texture extraction. D=none, S=mean±3std, M=min-max, N=percentile.")
         quant.add_argument("--bits", nargs='+', type=int, choices=[1, 2, 3, 4, 5, 6, 7, 8], default=[8], metavar="BITS", help="Quantisation bit depth(s) for texture features.")
         quant.add_argument("--distances", nargs='+', type=int, default=[1], metavar='D', help="GLCM co-occurrence distances.")
-        quant.add_argument("--glcm-weights", nargs='+', choices=["manhattan", "euclidean", "infinity", "no_weighting", "none"], 
-            default=["manhattan", "euclidean", "infinity", "no_weighting", "none"], metavar='W', help=("GLCM weighting norms for direction aggregation. "
-            "Choices: manhattan euclidean infinity no_weighting none. Default: all five."))
+        quant.add_argument("--glcm-weights", nargs='+', choices=["manhattan", "euclidean", "infinity", "no_weighting"],
+            default=["manhattan", "euclidean", "infinity", "no_weighting"], metavar='W', help=("GLCM weighting norms for direction aggregation. "
+            "Choices: manhattan euclidean infinity no_weighting. Default: all four."))
         
     
     def _validate(self) -> None:
@@ -167,6 +167,6 @@ class ArgumentHandler:
         return self._args["distances"]
 
     @property
-    def glcm_weights(self) -> list[str | None]:
-        """Return the list of GLCM weighting norms, converting 'none' to None."""
-        return [None if w == "none" else w for w in self._args["glcm_weights"]]
+    def glcm_weights(self) -> list[str]:
+        """Return the list of GLCM weighting norms."""
+        return self._args["glcm_weights"]

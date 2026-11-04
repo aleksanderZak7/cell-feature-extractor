@@ -18,7 +18,7 @@ class RadiomicFeatures:
     FEATURES:       dict[str, bool] = {'FOF': False, 'GLCM': False, 'GLZSM': False, 'GLRLM': False, 'NGTDM': False, 'GLDM': False}
 
 
-    def _init_dictionaries(self, features: list[str], normalizations: list[str], bits: list[int], distances: list[int], glcm_weights: list[str | None] | None = None) -> None:
+    def _init_dictionaries(self, features: list[str], normalizations: list[str], bits: list[int], distances: list[int], glcm_weights: list[str] | None = None) -> None:
         """Initialize the feature, normalization, bit depth, distance, and GLCM weighting configurations based on user input.
 
         Args:
@@ -26,7 +26,7 @@ class RadiomicFeatures:
             normalizations (list[str]): List of intensity normalization types to apply (D, N, M, S).
             bits (list[int]): List of quantization bit depths to use for texture features.
             distances (list[int]): List of GLCM co-occurrence distances to compute.
-            glcm_weights (list[str | None] | None, optional): List of GLCM weighting methods to use. Defaults to None.
+            glcm_weights (list[str] | None, optional): List of GLCM weighting methods to use. Defaults to None.
 
         Raises:
             Exception: If an invalid feature group, normalization type, bit depth, or GLCM weighting method is provided.
@@ -55,17 +55,18 @@ class RadiomicFeatures:
         self._distance_min = np.min(distances)
         self._distance_max = np.max(distances) + 1
         
-        _valid: set[str | None] = {"manhattan", "euclidean", "infinity", "no_weighting", None}
+        _valid: set[str] = {"manhattan", "euclidean", "infinity", "no_weighting"}
         if glcm_weights is None:
-            self._glcm_weights: list[str | None] = ["manhattan", "euclidean", "infinity", "no_weighting", None]
+            self._glcm_weights: list[str] = ["manhattan", "euclidean", "infinity", "no_weighting"]
+            
         else:
-            invalid: list[str | None] = [w for w in glcm_weights if w not in _valid]
+            invalid: list[str] = [w for w in glcm_weights if w not in _valid]
             if invalid:
                 raise Exception(f"{invalid} are not valid glcm_weights values!")
-            self._glcm_weights: list[str | None] = glcm_weights
+            self._glcm_weights: list[str] = glcm_weights
 
 
-    def __init__(self, output_path: str | None, features: list[str], normalizations: list[str], bits: list[int], distances: list[int], glcm_weights: list[str | None] | None = None) -> None:
+    def __init__(self, output_path: str | None, features: list[str], normalizations: list[str], bits: list[int], distances: list[int], glcm_weights: list[str] | None = None) -> None:
         """Initialize the RadiomicFeatures class, setting up the output file if specified and configuring the feature extraction parameters.
 
         Args:
@@ -74,8 +75,8 @@ class RadiomicFeatures:
             normalizations (list[str]): List of intensity normalization types to apply (D, N, M, S).
             bits (list[int]): List of quantization bit depths to use for texture features.
             distances (list[int]): List of GLCM co-occurrence distances to compute.
-            glcm_weights (list[str  |  None] | None, optional): List of GLCM weighting methods to use. Defaults to None.
-            
+            glcm_weights (list[str] | None, optional): List of GLCM weighting methods to use. Defaults to None.
+
         Raises:
             Exception: If the output path already exists, to prevent overwriting existing data.
         """
@@ -142,9 +143,7 @@ class RadiomicFeatures:
                                     for symmetricalGLCM in [True]:
                                         tmp_dict: dict[str, str | int | None] = {'weightingNorm': weightingNorm, 'distances': distances, 'symmetricalGLCM': symmetricalGLCM}
                                         
-                                        glcm: dict[str, float] = self._gray_level_cooccurrence_matrix(prefix + 'D' + str(distances) + weightingNorm 
-                                                        if weightingNorm != None else '' + 'T' if symmetricalGLCM else 'F', tmp_dict)
-                                        
+                                        glcm: dict[str, float] = self._gray_level_cooccurrence_matrix(prefix + 'D' + str(distances) + weightingNorm, tmp_dict)
                                         results.update(glcm)
                                         
                         except IndexError as err:
@@ -160,7 +159,7 @@ class RadiomicFeatures:
                     if self.FEATURES['GLRLM']:
                         try:
                             for weightingNorm in self._glcm_weights:
-                                glrlm: dict[str, float] = self._run_length_matrix(prefix + weightingNorm if weightingNorm != None else '', weightingNorm)
+                                glrlm: dict[str, float] = self._run_length_matrix(prefix + weightingNorm, weightingNorm)
                                 results.update(glrlm)
                         except IndexError as err:
                             print(f"GLRLM: {err}")
@@ -347,12 +346,12 @@ class RadiomicFeatures:
         return glszm
 
 
-    def _run_length_matrix(self, prefix: str = '', weightingNorm: str | None = '') -> dict[str, float]:
+    def _run_length_matrix(self, prefix: str = '', weightingNorm: str = 'no_weighting') -> dict[str, float]:
         """Compute gray level run length matrix (GLRLM) features from the region of interest (ROI) using the PyRadiomics library, with support for different weighting norms for direction aggregation.
 
         Args:
             prefix (str, optional): The prefix for the feature names. Defaults to ''.
-            weightingNorm (str | None, optional): The weighting norm for direction aggregation. Defaults to ''.
+            weightingNorm (str, optional): The weighting norm for direction aggregation. Defaults to 'no_weighting'.
 
         Returns:
             dict[str, float]: A dictionary containing the computed GLRLM features.

@@ -7,11 +7,11 @@ DEFAULT_BITS: list[int] = [8]
 DEFAULT_DISTANCES: list[int] = [1]
 ALL_NORMS: list[str] = ["N", "D", "M", "S"]
 ALL_FEATURES: list[str] = ["FOF", "GLCM", "GLZSM", "GLRLM", "NGTDM", "GLDM"]
-ALL_GLCM_WEIGHTS: list[str | None] = ["manhattan", "euclidean", "infinity", "no_weighting", None]
+ALL_GLCM_WEIGHTS: list[str] = ["manhattan", "euclidean", "infinity", "no_weighting"]
 
 
 def compute_texture(*, img_gray: np.ndarray, single_mask: np.ndarray, cell_id: str, features: list[str] | None = None, norms: list[str] | None = None, 
-                    bits: list[int] | None = None, distances: list[int] | None = None, glcm_weights: list[str | None] | None = None) -> dict[str, float]:
+                    bits: list[int] | None = None, distances: list[int] | None = None, glcm_weights: list[str] | None = None) -> dict[str, float]:
     """Compute texture (radiomic) features for a single detected cell instance.
 
     Args:
@@ -22,7 +22,7 @@ def compute_texture(*, img_gray: np.ndarray, single_mask: np.ndarray, cell_id: s
         norms (list[str] | None, optional): List of normalization methods to use. Defaults to None.
         bits (list[int] | None, optional): List of bit depths to use. Defaults to None.
         distances (list[int] | None, optional): List of distances to use. Defaults to None.
-        glcm_weights (list[str  |  None] | None, optional): List of GLCM weights to use. Defaults to None.
+        glcm_weights (list[str] | None, optional): List of GLCM weights to use. Defaults to None.
 
     Returns:
         dict[str, float]: A dictionary containing the computed texture features, with keys prefixed by "rad_".
