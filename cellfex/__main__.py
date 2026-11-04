@@ -37,14 +37,14 @@ if __name__ == "__main__":
 
 
 """ 
-usage: python -m cellfex [-h] -i INPUT -m MASKS -o OUTPUT [--output-pkl DIR] [--input-format EXT] [--save-gap N] [--workers N] 
-                         [--prob-thresh FLOAT] [--nms-thresh FLOAT] [--no-shape] [--no-texture] [--features FEATURE [FEATURE ...]] 
-                         [--norms NORM [NORM ...]] [--bits BITS [BITS ...]] [--distances D [D ...]] [--glcm-weights W [W ...]]
+usage: python -m cellfex [-h] -i INPUT -m MASKS -o OUTPUT [--output-pkl DIR] [--input-format EXT] [--save-gap N] [--workers N] [--prob-thresh FLOAT] 
+                          [--nms-thresh FLOAT] [--no-shape] [--no-texture] [--features FEATURE [FEATURE ...]] [--norms NORM [NORM ...]] 
+                          [--bits BITS [BITS ...]] [--distances D [D ...]] [--glcm-weights W [W ...]]
 
 Cell feature extraction from histopathological images using StarDist. Computes shape and/or texture (radiomic) features for each detected cancer cell.
 
 options:
-  -h, --help            Show this help message and exit
+  -h, --help            show this help message and exit
 
 Paths:
   -i INPUT, --input INPUT
@@ -60,8 +60,7 @@ Input/Output format:
   --save-gap N          Flush results to disk every N processed images. (default: 16)
 
 Performance:
-  --workers N           Number of ProcessPoolExecutor workers. Defaults to max(2, CPU_count - 2). Respects SLURM_CPUS_PER_TASK if set. 
-                        (default: None)
+  --workers N           Number of ProcessPoolExecutor workers. Defaults to max(2, CPU_count - 2). Respects SLURM_CPUS_PER_TASK if set. (default: None)
 
 StarDist:
   --prob-thresh FLOAT   StarDist probability threshold for instance detection. (default: 0.34)
@@ -71,18 +70,16 @@ Feature selection:
   --no-shape            Skip shape feature computation. (default: False)
   --no-texture          Skip texture (radiomic) feature computation. (default: False)
   --features FEATURE [FEATURE ...]
-                        Texture feature groups to compute. Choices: FOF GLCM GLZSM GLRLM NGTDM GLDM.
-                        (default: ['FOF', 'GLCM', 'GLZSM', 'GLRLM', 'NGTDM', 'GLDM'])
+                        Texture feature groups to compute. Choices: FOF GLCM GLZSM GLRLM NGTDM GLDM. (default: ['FOF', 'GLCM', 'GLZSM', 'GLRLM', 'NGTDM', 'GLDM'])
 
 Quantisation & normalisation:
   --norms NORM [NORM ...]
-                        Intensity normalisation types applied before texture extraction. D=none, S=mean±3std, M=min-max, N=percentile. 
-                        (default: ['D', 'S', 'M', 'N'])
+                        Intensity normalisation types applied before texture extraction. D=none, S=mean±3std, M=min-max, N=percentile. (default: ['D', 'S', 'M', 'N'])
   --bits BITS [BITS ...]
                         Quantisation bit depth(s) for texture features. (default: [8])
   --distances D [D ...]
                         GLCM co-occurrence distances. (default: [1])
   --glcm-weights W [W ...]
-                        GLCM weighting norms for direction aggregation. Choices: manhattan euclidean infinity no_weighting none. Default: all five. 
-                        (default: ['manhattan', 'euclidean', 'infinity', 'no_weighting', 'none'])
+                        GLCM weighting norms for direction aggregation. Choices: manhattan euclidean infinity no_weighting. Default: all four. 
+                        (default: ['manhattan', 'euclidean', 'infinity', 'no_weighting'])
 """
